@@ -1,0 +1,9 @@
+# Static drone at 30 deg azimuth, ~50 m horizontal range, 20 m altitude
+seed: 42
+duration_s: 1.0
+snr_db: 30.0
+drone:
+  position: [43.301, 25.0, 20.0]
+  velocity: [0.0, 0.0, 0.0]
+  fundamental_hz: 150.0
+  harmonics: 5

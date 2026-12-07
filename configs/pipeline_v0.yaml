@@ -1,0 +1,23 @@
+# Baseline DOA pipeline (v0): NumPy SRP-PHAT over an azimuth x elevation far-field grid
+doa_method: "srp_phat"
+frame_length_ms: 100
+freq_range_hz: [100, 1500]
+nfft: 1024            # FFT size; raised to the frame length if a frame is longer (no truncation)
+hop_fraction: 0.5     # frame hop as a fraction of frame length (0.5 = 50% overlap)
+
+# Per-bin weight applied to the PHAT-normalised cross-spectrum:
+#   "phat": none (classic SRP-PHAT; noise-only bins between rotor harmonics get
+#           equal weight and bias the very wide beam of a 0.2 m array)
+#   "ml":   Hannan-Thomson gamma^2 / (1 - gamma^2) from the frame-averaged
+#           magnitude-squared coherence; emphasises the coherent harmonic bins
+weighting: "ml"
+max_coherence: 0.999  # caps gamma^2 so the ML weight stays finite
+
+# Two-stage grid search (degrees): coarse scan, then a fine scan around the coarse peak.
+grid:
+  coarse_az_step: 1.0
+  coarse_el_step: 5.0
+  fine_az_span: 2.0
+  fine_az_step: 0.1
+  fine_el_span: 5.0
+  fine_el_step: 0.5

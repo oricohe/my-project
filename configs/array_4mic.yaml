@@ -1,0 +1,9 @@
+# 4-microphone horizontal square array (0.2 m aperture), coordinates relative to array center [m]
+sample_rate: 16000
+speed_of_sound: 343.0
+height_m: 1.5
+mics:
+  - [-0.10, -0.10, 0.0]
+  - [0.10, -0.10, 0.0]
+  - [0.10, 0.10, 0.0]
+  - [-0.10, 0.10, 0.0]
