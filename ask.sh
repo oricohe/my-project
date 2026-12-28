@@ -4,6 +4,9 @@
 # Afterwards, compare its answer with runs/calls.jsonl.
 cd "$(dirname "$0")" || exit 1
 unset VIRTUAL_ENV
-exec copilot --sandbox --autopilot --max-autopilot-continues 4 \
+# --additional-mcp-config loads our server by name: Copilot can skip .mcp.json without saying so.
+# In the autopilot menu choose 3 (Manual Approval). Choice 1 turns the sandbox off.
+exec copilot --sandbox --additional-mcp-config @.mcp.json \
+  --autopilot --max-autopilot-continues 4 \
   --allow-tool='drone-ground' --deny-tool='shell' --deny-tool='write' --disable-builtin-mcps \
-  -i "Use the drone-ground tools. With the default settings, which development flight has the largest median direction error, and what is it in degrees? Then inspect that flight and say in two sentences how it fails. Make at most three tool calls. Report only numbers that a tool returned."
+  -i "Call the MCP tool run_development_suite from the drone-ground server, with no arguments. Do not use the shell. Which flight has the largest median_deg, and what is it? Then call the MCP tool inspect_flight for that flight, and say in two sentences how it fails. Report only numbers that a tool returned."
