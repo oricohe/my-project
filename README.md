@@ -4,17 +4,16 @@ Estimates the direction of a drone from the sound picked up by a small microphon
 See `project-proposal.md` for the full project plan.
 
 **Status:** the simulator covers a moving drone, ground reflection and noise, and a 12-flight development suite scores the direction estimate.
-The pipeline itself is still v0.1. The MCP server and the agent come next. `docs/spec.md` is the source of truth.
+An agent reaches it through the MCP server in `drone_server.py`. The pipeline itself is still v0.1; the agent loop comes next. `docs/spec.md` is the source of truth.
 
 ## Quick start
 
 ```bash
-uv venv .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+uv sync
 
-.venv/bin/python run_slice.py        # end-to-end run
-.venv/bin/python -m pytest -v
-.venv/bin/python -m eval.suite          # score the pipeline on the development suite
+uv run run_slice.py        # end-to-end run
+uv run pytest -v
+uv run python -m eval.suite          # score the pipeline on the development suite
 ```
 
 Example output:
@@ -80,4 +79,4 @@ configs/*.yaml ──► sim/engine.py ──► pipeline/doa.py ──► eval/
 ## Next steps
 
 - Tracking the direction over time
-- MCP server / agent interface
+- Baselines and the agent loop

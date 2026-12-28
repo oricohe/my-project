@@ -4,10 +4,11 @@
 
 ## Commands
 
-- Install: `uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt`
-- Tests: `.venv/bin/python -m pytest -v`
-- One end-to-end run: `.venv/bin/python run_slice.py`
-- Development suite: `.venv/bin/python -m eval.suite --box 20`
+- Install: `uv sync`
+- Tests: `uv run pytest -v`
+- One end-to-end run: `uv run run_slice.py`
+- Development suite: `uv run python -m eval.suite --box 20`
+- The same ground as agent tools: the `drone-ground` MCP server (`drone_server.py`)
 
 ## Rules
 
