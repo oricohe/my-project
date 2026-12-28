@@ -15,7 +15,7 @@ The question the project answers: does an agent that reads failure reports build
 ## Non-goals
 
 - Range in metres, or speed in m/s. The proposal had both; they were reduced to a range class and a trend because one compact array has only indirect range cues.
-- Changing the array geometry, or using a second station.
+- A second station, or microphones outside the box described below.
 - Real-time operation. The pipeline must be causal, but it does not have to run live.
 - Proof on field recordings. Results hold for the simulator, and the report must say so.
 
@@ -49,8 +49,22 @@ One tool call is one run of the ground. No tool searches or optimises: the searc
 | Harmonics tracked | 1 to 10 |
 | Tracker | none, Kalman, particle filter |
 | Tracker process-noise scale | 0.001 to 10 |
+| Number of microphones | 4, 5, 6 or 7 |
+| Microphone positions | anywhere in the box, on a 1 cm grid, at least 4 cm apart |
 
 Anything outside this table is refused with a `ValueError`.
+
+### Microphone layout
+
+All microphones sit in one box: **20 cm x 20 cm, 10 cm high**, centred 1.5 m above the ground surface. In array coordinates, x and y run from -0.10 to 0.10 m and z from -0.05 to 0.05 m, limits included.
+
+- The agent may move every microphone and choose how many there are.
+- One layout serves the whole suite. It cannot change between scenarios.
+- **Every microphone must earn its place.** From the layouts tried, the final one is the smallest count whose median direction error on the development suite is within 10% of the best.
+- B1 and B2 may change the layout under the same limits and the same count rule.
+- The starting layout is the 4-microphone square in `configs/array_4mic.yaml`. SC2 and SC5 are checked on it.
+
+This changes the proposal, which kept the geometry fixed. The report must say so.
 
 ### Range classes and trend
 
@@ -64,7 +78,7 @@ Trend is the sign of the change in distance over the scored window. Scenarios wh
 
 ## Constraints
 
-- One fixed array: 4 microphones, 0.2 m square, 1.5 m above the ground, 16 kHz.
+- One rigid array of 4 to 7 microphones inside the box above, sampled at 16 kHz.
 - Passive and causal: an estimate at time t uses only audio up to t.
 - Fixed seeds: the same input gives the same output.
 - The development suite runs in 60 s or less on Ori's laptop, without a GPU.
@@ -89,20 +103,21 @@ A test that checks a criterion has its ID in its name, for example `test_sc3_...
 ### Agent (local eval, not in CI)
 
 - **SC9, better than search.** On the held-out suite, the agent's median direction error is lower than both baselines in at least 3 of 5 independent runs:
-  - **B1**: fixed SRP-PHAT and Kalman pipeline, parameters tuned by search;
-  - **B2**: random search over the same building blocks.
+  - **B1**: fixed SRP-PHAT and Kalman pipeline, parameters and microphone layout tuned by search;
+  - **B2**: random search over the same building blocks and layouts.
 - **SC10, feedback matters.** The agent with real failure reports beats two controls on the same measure:
   - **one-shot**: the model proposes one config with no feedback;
   - **negative control**: the agent gets failure reports shuffled between scenarios.
-- **Also reported, with no pass mark:** 90th-percentile direction error, trend accuracy, range-class accuracy, and simulator runs used.
+- **Also reported, with no pass mark:** number of microphones, 90th-percentile direction error, trend accuracy, range-class accuracy, and simulator runs used.
 
 If SC9 or SC10 fails, the report says so. That is a valid result.
 
 ## Known risks
 
 - **Too easy.** With a static drone the v0.1 pipeline is nearly perfect down to 0 dB SNR, and tuning the frequency band alone fixes much of the error at -10 dB. The suites therefore need motion, ground reflection and low SNR.
+- **Positions suit a search program.** Seven microphones have 21 coordinates, and numeric search may place them better than a language model. The report must separate gains from layout and gains from pipeline changes.
 - **Trend is not visible in pitch alone.** The rotor's true pitch is unknown, so a shifted pitch does not say which way the drone moves. Change in level over time is the first cue to try.
-- **Range class may not beat chance.** Level depends on how loud the drone is. If range-class accuracy is no better than always guessing the most common class, the report states that this array cannot give range.
+- **Range class may not beat chance.** Level depends on how loud the drone is. If range-class accuracy is no better than always guessing the most common class, the report states that an array this small cannot give range.
 
 ## Is the ground good enough? (the six course criteria)
 
