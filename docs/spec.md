@@ -80,6 +80,10 @@ This changes the proposal, which kept the geometry fixed. The report must say so
 
 Trend is the sign of the change in distance over the scored window. Scenarios where the distance changes by less than 5 m are not scored for trend.
 
+### Scoring time
+
+An estimate made at time t is compared with where the drone is **at time t**, not with where it was when the sound left it. The delay from sound travel and from the analysis window therefore counts as error.
+
 ## Constraints
 
 - One rigid array of 4 to 7 microphones inside the box above, sampled at 16 kHz.
