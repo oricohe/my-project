@@ -60,7 +60,7 @@ All microphones sit in one cube, the box, centred 1.5 m above the ground surface
 
 - **Ori sets the box size, not the agent.** A larger box is expected to give better direction, so an agent free to choose would simply take the largest.
 - First, the fixed v0.1 pipeline runs the development suite on all four sizes. This needs no language model and shows what size alone gives.
-- Then Ori picks one size for the full comparison (SC9 and SC10), before any agent run. Other sizes get an agent run only if time allows.
+- The full comparison (SC9 and SC10) uses the **20 cm** box. Ori chose it on 2026-12-28 from the four-size run, before any agent run. Other sizes get an agent run only if time allows.
 - The agent may move every microphone and choose how many there are.
 - One layout serves the whole suite. It cannot change between scenarios.
 - **Every microphone must earn its place.** From the layouts tried, the final one is the smallest count whose median direction error on the development suite is within 10% of the best.
@@ -83,6 +83,15 @@ Trend is the sign of the change in distance over the scored window. Scenarios wh
 ### Scoring time
 
 An estimate made at time t is compared with where the drone is **at time t**, not with where it was when the sound left it. The delay from sound travel and from the analysis window therefore counts as error.
+
+### Suites
+
+Both suites have 12 flights of 4 seconds from the same recipe, `eval/scenarios.py`: 4 start near, 4 medium and 4 far, with a balanced mix of noise, speed and ground reflection. Drones differ in loudness and pitch.
+
+- The **development suite** is `configs/suites/dev.yaml`.
+- The **held-out suite** is drawn at random on Ori's computer and kept outside the project. Only its SHA-256 is committed, so a later change is caught.
+- A pipeline must answer every 0.25 s from 0.5 s to the end. Leaving out a hard moment is refused.
+- The suite score is the median direction error over all those answers: the angle between the true and the estimated direction.
 
 ## Constraints
 
@@ -134,6 +143,6 @@ If SC9 or SC10 fails, the report says so. That is a valid result.
 | Importable, callable, no GUI | yes | `run_slice.run()` |
 | Open source or free | yes | own code on NumPy and SciPy |
 | Deterministic | yes | `test_determinism` |
-| Bounded and fast | so far | one static scenario takes well under 1 s; full suite not built yet |
+| Bounded and fast | yes | the development suite takes seconds; the report prints its runtime |
 | Testable against a known answer | yes | `tests/test_physics.py` |
-| Non-trivial | not yet | needs motion and ground reflection, see Known risks |
+| Non-trivial | yes | v0.1 has a median direction error of about 4 degrees on the development suite with the 20 cm square |

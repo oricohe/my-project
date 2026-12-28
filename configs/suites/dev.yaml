@@ -1,0 +1,205 @@
+# Development suite. Made by eval/scenarios.py; do not edit by hand.
+- name: near-1
+  seed: 211455622
+  duration_s: 4.0
+  snr_db: 10.0
+  ground_reflection: 0.0
+  loudness_db: 5.6
+  drone:
+    position:
+    - -18.0
+    - -36.65
+    - 73.36
+    velocity:
+    - 0.0
+    - 0.0
+    - 0.0
+    fundamental_hz: 238.0
+    harmonics: 4
+- name: near-2
+  seed: 988131085
+  duration_s: 4.0
+  snr_db: -5.0
+  ground_reflection: 0.4
+  loudness_db: -2.7
+  drone:
+    position:
+    - 34.64
+    - 3.31
+    - 62.69
+    velocity:
+    - -2.29
+    - 4.44
+    - -0.21
+    fundamental_hz: 133.9
+    harmonics: 5
+- name: near-3
+  seed: 2127514461
+  duration_s: 4.0
+  snr_db: -10.0
+  ground_reflection: 0.7
+  loudness_db: -3.7
+  drone:
+    position:
+    - 15.83
+    - 26.08
+    - 40.16
+    velocity:
+    - -9.97
+    - -0.81
+    - -0.21
+    fundamental_hz: 189.2
+    harmonics: 5
+- name: near-4
+  seed: 1135414851
+  duration_s: 4.0
+  snr_db: 0.0
+  ground_reflection: 0.9
+  loudness_db: -1.9
+  drone:
+    position:
+    - -6.8
+    - -26.1
+    - 31.0
+    velocity:
+    - -14.11
+    - 14.18
+    - 1.19
+    fundamental_hz: 242.0
+    harmonics: 6
+- name: medium-1
+  seed: 1494637602
+  duration_s: 4.0
+  snr_db: -5.0
+  ground_reflection: 0.7
+  loudness_db: -0.1
+  drone:
+    position:
+    - 24.85
+    - 77.89
+    - 28.31
+    velocity:
+    - -0.0
+    - -0.0
+    - 0.0
+    fundamental_hz: 187.0
+    harmonics: 6
+- name: medium-2
+  seed: 405673329
+  duration_s: 4.0
+  snr_db: -10.0
+  ground_reflection: 0.4
+  loudness_db: -0.1
+  drone:
+    position:
+    - 88.62
+    - 84.81
+    - 48.39
+    velocity:
+    - 6.94
+    - -7.2
+    - -0.32
+    fundamental_hz: 170.5
+    harmonics: 3
+- name: medium-3
+  seed: 1450924183
+  duration_s: 4.0
+  snr_db: 10.0
+  ground_reflection: 0.9
+  loudness_db: -2.1
+  drone:
+    position:
+    - -107.56
+    - -1.22
+    - 39.14
+    velocity:
+    - -5.46
+    - 19.24
+    - 0.08
+    fundamental_hz: 175.0
+    harmonics: 4
+- name: medium-4
+  seed: 200673614
+  duration_s: 4.0
+  snr_db: 0.0
+  ground_reflection: 0.0
+  loudness_db: -2.2
+  drone:
+    position:
+    - -130.26
+    - -50.38
+    - 79.28
+    velocity:
+    - 3.14
+    - -3.89
+    - 0.92
+    fundamental_hz: 185.1
+    harmonics: 6
+- name: far-1
+  seed: 219280514
+  duration_s: 4.0
+  snr_db: -10.0
+  ground_reflection: 0.0
+  loudness_db: -0.2
+  drone:
+    position:
+    - -172.96
+    - -25.87
+    - 76.29
+    velocity:
+    - 2.95
+    - -9.55
+    - -0.87
+    fundamental_hz: 113.9
+    harmonics: 7
+- name: far-2
+  seed: 1229322243
+  duration_s: 4.0
+  snr_db: 0.0
+  ground_reflection: 0.7
+  loudness_db: 5.0
+  drone:
+    position:
+    - 152.7
+    - -8.18
+    - 52.3
+    velocity:
+    - 4.02
+    - 2.97
+    - 0.26
+    fundamental_hz: 128.2
+    harmonics: 8
+- name: far-3
+  seed: 1690175566
+  duration_s: 4.0
+  snr_db: -5.0
+  ground_reflection: 0.9
+  loudness_db: -3.2
+  drone:
+    position:
+    - 187.1
+    - 223.37
+    - 65.14
+    velocity:
+    - 10.76
+    - 16.86
+    - 0.18
+    fundamental_hz: 189.9
+    harmonics: 8
+- name: far-4
+  seed: 311758172
+  duration_s: 4.0
+  snr_db: 10.0
+  ground_reflection: 0.4
+  loudness_db: -5.2
+  drone:
+    position:
+    - 203.7
+    - 180.74
+    - 19.43
+    velocity:
+    - 0.0
+    - -0.0
+    - 0.0
+    fundamental_hz: 191.0
+    harmonics: 7

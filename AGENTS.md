@@ -7,6 +7,7 @@
 - Install: `uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt`
 - Tests: `.venv/bin/python -m pytest -v`
 - One end-to-end run: `.venv/bin/python run_slice.py`
+- Development suite: `.venv/bin/python -m eval.suite --box 20`
 
 ## Rules
 
