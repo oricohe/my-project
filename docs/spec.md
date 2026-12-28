@@ -56,10 +56,10 @@ Anything outside this table is refused with a `ValueError`.
 
 ### Microphone layout
 
-All microphones sit in one cube, the box, centred 1.5 m above the ground surface. Its side is an experiment setting: **10, 15 or 20 cm**, starting with 10. In array coordinates, x, y and z each run from minus half to plus half the side, limits included. Positions are on the 1 cm grid measured from a corner of the box.
+All microphones sit in one cube, the box, centred 1.5 m above the ground surface. Its side is an experiment setting: **10, 15, 20 or 30 cm**, starting with 10. In array coordinates, x, y and z each run from minus half to plus half the side, limits included. Positions are on the 1 cm grid measured from a corner of the box.
 
 - **Ori sets the box size, not the agent.** A larger box is expected to give better direction, so an agent free to choose would simply take the largest.
-- First, the fixed v0.1 pipeline runs on all three sizes. This needs no language model and shows what size alone gives.
+- First, the fixed v0.1 pipeline runs on all four sizes. This needs no language model and shows what size alone gives.
 - Then Ori picks one size for the full comparison (SC9 and SC10), before any agent run. Other sizes get an agent run only if time allows.
 
 - The agent may move every microphone and choose how many there are.
