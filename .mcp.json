@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "drone-ground": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "drone_server.py"]
+    }
+  }
+}

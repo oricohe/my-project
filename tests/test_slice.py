@@ -19,7 +19,7 @@ def test_end_to_end_static_azimuth_error():
 
 @pytest.mark.parametrize("az_deg", [-150.0, -90.0, -30.0, 0.0, 60.0, 120.0, 179.0])
 
-def test_azimuth_all_quadrants(az_deg):
+def test_sc5_azimuth_all_quadrants(az_deg):
     """Guards against axis swaps / sign flips: sweep the source around the array."""
     array_cfg = load_yaml(CONFIGS / "array_4mic.yaml")
     scen = copy.deepcopy(load_yaml(CONFIGS / "scenario_static.yaml"))

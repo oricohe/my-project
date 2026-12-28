@@ -1,0 +1,19 @@
+[project]
+name = "acoustic-drone-localization"
+version = "0.2.0"
+description = "A course project: an agent improves a pipeline that finds a drone by its sound"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.3,<3",
+    "numpy",
+    "pyroomacoustics",
+    "pyyaml",
+    "scipy",
+    "soundfile",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.uv]
+package = false

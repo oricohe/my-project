@@ -142,7 +142,7 @@ If SC9 or SC10 fails, the report says so. That is a valid result.
 | --- | --- | --- |
 | Importable, callable, no GUI | yes | `run_slice.run()` |
 | Open source or free | yes | own code on NumPy and SciPy |
-| Deterministic | yes | `test_determinism` |
+| Deterministic | yes | `test_sc1_determinism` |
 | Bounded and fast | yes | the development suite takes seconds; the report prints its runtime |
 | Testable against a known answer | yes | `tests/test_physics.py` |
 | Non-trivial | yes | v0.1 has a median direction error of about 4 degrees on the development suite with the 20 cm square |
