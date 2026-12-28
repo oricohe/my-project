@@ -32,7 +32,7 @@ The project must never:
 | The model reasons about | The ground computes |
 | --- | --- |
 | Why a scenario failed | Simulated microphone audio |
-| Which pipeline change to try next | Direction, trend and range class from that audio |
+| Which pipeline or layout change to try next | Direction, trend and range class from that audio |
 | When to stop | Errors against ground truth, per scenario |
 
 One tool call is one run of the ground. No tool searches or optimises: the search is the agent's job.
@@ -59,9 +59,8 @@ Anything outside this table is refused with a `ValueError`.
 All microphones sit in one cube, the box, centred 1.5 m above the ground surface. Its side is an experiment setting: **10, 15, 20 or 30 cm**, starting with 10. In array coordinates, x, y and z each run from minus half to plus half the side, limits included. Positions are on the 1 cm grid measured from a corner of the box.
 
 - **Ori sets the box size, not the agent.** A larger box is expected to give better direction, so an agent free to choose would simply take the largest.
-- First, the fixed v0.1 pipeline runs on all four sizes. This needs no language model and shows what size alone gives.
+- First, the fixed v0.1 pipeline runs the development suite on all four sizes. This needs no language model and shows what size alone gives.
 - Then Ori picks one size for the full comparison (SC9 and SC10), before any agent run. Other sizes get an agent run only if time allows.
-
 - The agent may move every microphone and choose how many there are.
 - One layout serves the whole suite. It cannot change between scenarios.
 - **Every microphone must earn its place.** From the layouts tried, the final one is the smallest count whose median direction error on the development suite is within 10% of the best.
