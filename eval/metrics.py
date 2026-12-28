@@ -29,3 +29,25 @@ def format_summary(true_az: float, est_az: float, runtime_ms: float) -> str:
         f"Estimated azimuth:  {est_az:8.2f} deg",
         f"Azimuth error:      {err:8.2f} deg",
     ])
+
+
+def direction_error_deg(az1: float, el1: float, az2: float, el2: float) -> float:
+    """Angle in degrees between two directions, each an azimuth and an elevation."""
+    def unit(az, el):
+        az, el = np.radians(az), np.radians(el)
+        return np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)])
+
+    a, b = unit(az1, el1), unit(az2, el2)
+    return float(np.degrees(np.arctan2(np.linalg.norm(np.cross(a, b)), a @ b)))
+
+
+def range_class(horizontal_m: float) -> str:
+    """near, medium or far, by horizontal distance (limits from docs/spec.md)."""
+    return "near" if horizontal_m < 50 else "medium" if horizontal_m < 150 else "far"
+
+
+def trend(start_m: float, end_m: float) -> str | None:
+    """approaching or receding; None when the distance changes by less than 5 m."""
+    if abs(end_m - start_m) < 5.0:
+        return None
+    return "approaching" if end_m < start_m else "receding"

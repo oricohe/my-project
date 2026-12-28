@@ -13,3 +13,6 @@ runs/
 
 # Local audio recordings
 *.wav
+
+# The held-out suite stays outside the project; this is a safety net
+*heldout*.yaml

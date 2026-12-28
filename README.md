@@ -3,8 +3,8 @@
 Estimates the direction of a drone from the sound picked up by a small microphone array.
 See `project-proposal.md` for the full project plan.
 
-**Status: v0.1 vertical slice.** This covers one static drone in free field: simulate the audio, estimate the azimuth, then score the estimate.
-Moving sources, ground reflections and the MCP server come later.
+**Status:** the simulator covers a moving drone, ground reflection and noise, and a 12-flight development suite scores the direction estimate.
+The pipeline itself is still v0.1. The MCP server and the agent come next. `docs/spec.md` is the source of truth.
 
 ## Quick start
 
@@ -13,7 +13,8 @@ uv venv .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 
 .venv/bin/python run_slice.py        # end-to-end run
-.venv/bin/python -m pytest -v        # 14 tests
+.venv/bin/python -m pytest -v
+.venv/bin/python -m eval.suite          # score the pipeline on the development suite
 ```
 
 Example output:
@@ -78,6 +79,5 @@ configs/*.yaml ──► sim/engine.py ──► pipeline/doa.py ──► eval/
 
 ## Next steps
 
-- Moving drone (Doppler) and ground reflection (two-ray model)
 - Tracking the direction over time
 - MCP server / agent interface

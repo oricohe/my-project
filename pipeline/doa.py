@@ -17,6 +17,9 @@ from typing import Any, Mapping
 import numpy as np
 
 
+N_DELAYS = 2049         # delay table size: under 2 us per step for the largest box
+
+
 def _frames(audio: np.ndarray, frame_len: int, hop: int) -> np.ndarray:
     """Frames with the given hop, shape [n_frames, frame_len, n_mics]."""
     if audio.shape[0] < frame_len:
@@ -45,11 +48,18 @@ def _srp_map(
     pair_vecs:   [n_pairs, 3] p_i - p_j
     """
     u = _unit_vectors(az_deg, el_deg)                       # [A, E, 3]
-    tau = -np.einsum("pk,aek->aep", pair_vecs, u) / c        # [A, E, P]
     # x_i(t) = s(t - tau_i)  =>  G_ij = X_i X_j^* = |S|^2 e^{-j w tau_ij}.
     # Steering undoes the modelled delay: sum Re{ G_ij(w) e^{+j w tau_ij} }.
-    phase = np.exp(1j * tau[..., None] * omegas[None, None, None, :])  # [A, E, P, F]
-    return np.real(np.einsum("aepf,pf->ae", phase, weighted_cs))
+    # For each pair that sum depends on the delay alone, so work it out on a fine
+    # delay table once and look up every direction in it.
+    longest = np.max(np.linalg.norm(pair_vecs, axis=1)) / c
+    table = np.linspace(-longest, longest, N_DELAYS)
+    phase = np.exp(1j * np.outer(table, omegas))             # [delays, F]
+    power = np.real(phase @ weighted_cs.T)                   # [delays, P]
+    total = np.zeros(u.shape[:2])
+    for p, vec in enumerate(pair_vecs):
+        total += np.interp(-(u @ vec) / c, table, power[:, p])
+    return total
 
 
 def _grid(center: float, span: float, step: float) -> np.ndarray:
@@ -60,6 +70,13 @@ def estimate_azimuth_deg(
     audio: np.ndarray, array_cfg: Mapping[str, Any], pipeline_cfg: Mapping[str, Any]
 ) -> float:
     """Estimate source azimuth in degrees, in [-180, 180), world frame."""
+    return estimate_direction_deg(audio, array_cfg, pipeline_cfg)[0]
+
+
+def estimate_direction_deg(
+    audio: np.ndarray, array_cfg: Mapping[str, Any], pipeline_cfg: Mapping[str, Any]
+) -> tuple[float, float]:
+    """Estimate source azimuth in [-180, 180) and elevation in [0, 90], in degrees."""
     method = pipeline_cfg.get("doa_method", "srp_phat")
     if method != "srp_phat":
         raise ValueError(f"unsupported doa_method: {method!r}")
@@ -112,6 +129,6 @@ def estimate_azimuth_deg(
     el_f = _grid(el_c[ie], float(g_cfg.get("fine_el_span", 5.0)), float(g_cfg.get("fine_el_step", 0.5)))
     el_f = el_f[(el_f >= 0.0) & (el_f <= 90.0)]
     p = _srp_map(weighted_cs, omegas, pair_vecs, c, az_f, el_f)
-    ia, _ = np.unravel_index(np.argmax(p), p.shape)
+    ia, ie = np.unravel_index(np.argmax(p), p.shape)
 
-    return float((az_f[ia] + 180.0) % 360.0 - 180.0)
+    return float((az_f[ia] + 180.0) % 360.0 - 180.0), float(el_f[ie])

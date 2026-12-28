@@ -84,6 +84,15 @@ Trend is the sign of the change in distance over the scored window. Scenarios wh
 
 An estimate made at time t is compared with where the drone is **at time t**, not with where it was when the sound left it. The delay from sound travel and from the analysis window therefore counts as error.
 
+### Suites
+
+Both suites have 12 flights of 4 seconds from the same recipe, `eval/scenarios.py`: 4 start near, 4 medium and 4 far, with a balanced mix of noise, speed and ground reflection. Drones differ in loudness and pitch.
+
+- The **development suite** is `configs/suites/dev.yaml`.
+- The **held-out suite** is drawn at random on Ori's computer and kept outside the project. Only its SHA-256 is committed, so a later change is caught.
+- A pipeline must answer every 0.25 s from 0.5 s to the end. Leaving out a hard moment is refused.
+- The suite score is the median direction error over all those answers: the angle between the true and the estimated direction.
+
 ## Constraints
 
 - One rigid array of 4 to 7 microphones inside the box above, sampled at 16 kHz.
@@ -134,6 +143,6 @@ If SC9 or SC10 fails, the report says so. That is a valid result.
 | Importable, callable, no GUI | yes | `run_slice.run()` |
 | Open source or free | yes | own code on NumPy and SciPy |
 | Deterministic | yes | `test_determinism` |
-| Bounded and fast | so far | one static scenario takes well under 1 s; full suite not built yet |
+| Bounded and fast | yes | the development suite takes seconds; the report prints its runtime |
 | Testable against a known answer | yes | `tests/test_physics.py` |
-| Non-trivial | not yet | needs motion and ground reflection, see Known risks |
+| Non-trivial | yes | v0.1 has a median direction error of about 4 degrees on the development suite with the 20 cm square |
