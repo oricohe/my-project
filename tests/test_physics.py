@@ -35,7 +35,7 @@ def _tdoa_xcorr(x_ref: np.ndarray, x: np.ndarray, fs: float, max_lag: int) -> fl
     return (lags[i] + delta) / fs
 
 
-def test_determinism():
+def test_sc1_determinism():
     array_cfg, scen_cfg = _load()
     a1, t1 = simulate_static_free_field(array_cfg, scen_cfg)
     a2, t2 = simulate_static_free_field(array_cfg, scen_cfg)
@@ -43,7 +43,7 @@ def test_determinism():
     np.testing.assert_array_equal(t1, t2)
 
 
-def test_static_tdoa_accuracy():
+def test_sc2_static_tdoa_accuracy():
     array_cfg, scen_cfg = _load()
     scen_cfg = copy.deepcopy(scen_cfg)
     scen_cfg["snr_db"] = 100.0

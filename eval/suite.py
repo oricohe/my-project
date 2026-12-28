@@ -15,7 +15,7 @@ from typing import Any, Callable, Mapping, Sequence
 import numpy as np
 
 from eval.limits import check_pipeline, square_layout
-from eval.metrics import direction_error_deg, range_class, trend
+from eval.metrics import compute_azimuth_error_deg, direction_error_deg, range_class, trend
 from pipeline.run import run_pipeline
 from sim.engine import load_yaml, simulate
 
@@ -45,34 +45,48 @@ def _accuracy(pairs: list[tuple]) -> float | None:
     return float(np.mean([guess == true for guess, true in pairs]))
 
 
+def score_flight(
+    s: Mapping[str, Any], array_cfg: Mapping[str, Any], pipeline_cfg: Mapping[str, Any],
+    pipeline: Callable = run_pipeline,
+) -> list[dict[str, Any]]:
+    """Run one scenario. Returns the estimate, the truth and the error at every scored time."""
+    check_pipeline(pipeline_cfg)
+    audio, _ = simulate(array_cfg, s)
+    audio = audio * 10 ** (float(s.get("loudness_db", 0.0)) / 20)
+    times = [float(t) for t in np.arange(FIRST_S, float(s["duration_s"]) + 1e-9, EVERY_S)]
+    estimates = pipeline(audio, array_cfg, pipeline_cfg, times)
+    if [e["t"] for e in estimates] != times:
+        raise ValueError(f"{s['name']}: the pipeline must answer at every scored time")
+    moments = []
+    for e in estimates:
+        true = truth_at(s, array_cfg, e["t"])
+        error = direction_error_deg(e["az"], e["el"], true["az"], true["el"])
+        if not np.isfinite(error):
+            raise ValueError(f"{s['name']}: the pipeline returned a direction that is not a number")
+        moments.append({**e, "true_az": true["az"], "true_el": true["el"], "error_deg": error,
+                        "horizontal_m": true["horizontal_m"], "distance_m": true["distance_m"]})
+    return moments
+
+
 def run_suite(
     suite: Sequence[Mapping[str, Any]], array_cfg: Mapping[str, Any], pipeline_cfg: Mapping[str, Any],
     pipeline: Callable = run_pipeline,
 ) -> dict[str, Any]:
-    check_pipeline(pipeline_cfg)
     started = time.perf_counter()
     rows, all_errors, classes, trends = [], [], [], []
     for s in suite:
-        audio, _ = simulate(array_cfg, s)
-        audio = audio * 10 ** (float(s.get("loudness_db", 0.0)) / 20)
-        times = [float(t) for t in np.arange(FIRST_S, float(s["duration_s"]) + 1e-9, EVERY_S)]
-        estimates = pipeline(audio, array_cfg, pipeline_cfg, times)
-        if [e["t"] for e in estimates] != times:
-            raise ValueError(f"{s['name']}: the pipeline must answer at every scored time")
-        truth = [truth_at(s, array_cfg, t) for t in times]
-        errors = [direction_error_deg(e["az"], e["el"], g["az"], g["el"]) for e, g in zip(estimates, truth)]
-        if not np.all(np.isfinite(errors)):
-            raise ValueError(f"{s['name']}: the pipeline returned a direction that is not a number")
+        moments = score_flight(s, array_cfg, pipeline_cfg, pipeline)
+        errors = [m["error_deg"] for m in moments]
         all_errors += errors
-        classes += [(e.get("range_class"), range_class(g["horizontal_m"])) for e, g in zip(estimates, truth)]
-        true_trend = trend(truth[0]["distance_m"], truth[-1]["distance_m"])
+        classes += [(m.get("range_class"), range_class(m["horizontal_m"])) for m in moments]
+        true_trend = trend(moments[0]["distance_m"], moments[-1]["distance_m"])
         if true_trend:
-            trends.append((estimates[-1].get("trend"), true_trend))
+            trends.append((moments[-1].get("trend"), true_trend))
         rows.append({
             "name": s["name"], "median_deg": float(np.median(errors)), "p90_deg": float(np.percentile(errors, 90)),
-            "azimuth_deg": float(np.median([abs((e["az"] - g["az"] + 180) % 360 - 180) for e, g in zip(estimates, truth)])),
-            "elevation_deg": float(np.median([abs(e["el"] - g["el"]) for e, g in zip(estimates, truth)])),
-            "distance_m": truth[0]["distance_m"], "true_elevation_deg": truth[0]["el"],
+            "azimuth_deg": float(np.median([compute_azimuth_error_deg(m["az"], m["true_az"]) for m in moments])),
+            "elevation_deg": float(np.median([abs(m["el"] - m["true_el"]) for m in moments])),
+            "distance_m": moments[0]["distance_m"], "true_elevation_deg": moments[0]["true_el"],
             "speed_m_s": float(np.linalg.norm(s["drone"]["velocity"])),
             "snr_db": s["snr_db"], "ground_reflection": s["ground_reflection"],
         })

@@ -98,6 +98,8 @@ def estimate_direction_deg(
 
     f_lo, f_hi = pipeline_cfg["freq_range_hz"]
     band = (freqs >= f_lo) & (freqs <= f_hi)
+    if not band.any():
+        raise ValueError(f"no frequency bin falls inside {f_lo} to {f_hi} Hz; widen the band")
     spec, omegas = spec[:, band, :], 2.0 * np.pi * freqs[band]
 
     weighting = pipeline_cfg.get("weighting", "ml")
