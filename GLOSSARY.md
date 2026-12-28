@@ -30,8 +30,12 @@ _Avoid_: range (alone), distance estimate
 Whether the drone is approaching or receding.
 _Avoid_: velocity, speed
 
+**layout**
+How many microphones there are and where each one sits inside the box.
+_Avoid_: geometry, configuration
+
 **pipeline**
-The processing blocks and their parameters that turn audio into estimates. This is what the agent changes.
+The processing blocks and their parameters that turn audio into estimates. The agent changes this and the layout.
 _Avoid_: model, algorithm
 
 **scenario**
