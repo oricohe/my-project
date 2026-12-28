@@ -56,17 +56,17 @@ Anything outside this table is refused with a `ValueError`.
 
 ### Microphone layout
 
-All microphones sit in one box, 10 cm high, centred 1.5 m above the ground surface. Its square base is an experiment setting: **10, 15, 20 or 30 cm** a side, starting with 10. In array coordinates, x and y run from minus half to plus half the side and z from -0.05 to 0.05 m, limits included.
+All microphones sit in one cube, the box, centred 1.5 m above the ground surface. Its side is an experiment setting: **10, 15 or 20 cm**, starting with 10. In array coordinates, x, y and z each run from minus half to plus half the side, limits included. Positions are on the 1 cm grid measured from a corner of the box.
 
 - **Ori sets the box size, not the agent.** A larger box is expected to give better direction, so an agent free to choose would simply take the largest.
-- First, the fixed v0.1 pipeline runs on all four sizes. This needs no language model and shows what size alone gives.
+- First, the fixed v0.1 pipeline runs on all three sizes. This needs no language model and shows what size alone gives.
 - Then Ori picks one size for the full comparison (SC9 and SC10), before any agent run. Other sizes get an agent run only if time allows.
 
 - The agent may move every microphone and choose how many there are.
 - One layout serves the whole suite. It cannot change between scenarios.
 - **Every microphone must earn its place.** From the layouts tried, the final one is the smallest count whose median direction error on the development suite is within 10% of the best.
 - B1 and B2 may change the layout under the same limits and the same count rule.
-- The starting layout is a 4-microphone square with one microphone in each corner of the box, at mid-height.
+- The starting layout is a 4-microphone square with one microphone at each vertical edge of the box, as close to mid-height as the grid allows.
 - SC2 and SC5 are checked on the 20 cm square in `configs/array_4mic.yaml`.
 
 This changes the proposal, which kept the geometry fixed. The report must say so.
