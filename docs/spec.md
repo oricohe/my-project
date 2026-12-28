@@ -56,13 +56,18 @@ Anything outside this table is refused with a `ValueError`.
 
 ### Microphone layout
 
-All microphones sit in one box: **20 cm x 20 cm, 10 cm high**, centred 1.5 m above the ground surface. In array coordinates, x and y run from -0.10 to 0.10 m and z from -0.05 to 0.05 m, limits included.
+All microphones sit in one box, 10 cm high, centred 1.5 m above the ground surface. Its square base is an experiment setting: **10, 15, 20 or 30 cm** a side, starting with 10. In array coordinates, x and y run from minus half to plus half the side and z from -0.05 to 0.05 m, limits included.
+
+- **Ori sets the box size, not the agent.** A larger box is expected to give better direction, so an agent free to choose would simply take the largest.
+- First, the fixed v0.1 pipeline runs on all four sizes. This needs no language model and shows what size alone gives.
+- Then Ori picks one size for the full comparison (SC9 and SC10), before any agent run. Other sizes get an agent run only if time allows.
 
 - The agent may move every microphone and choose how many there are.
 - One layout serves the whole suite. It cannot change between scenarios.
 - **Every microphone must earn its place.** From the layouts tried, the final one is the smallest count whose median direction error on the development suite is within 10% of the best.
 - B1 and B2 may change the layout under the same limits and the same count rule.
-- The starting layout is the 4-microphone square in `configs/array_4mic.yaml`. SC2 and SC5 are checked on it.
+- The starting layout is a 4-microphone square with one microphone in each corner of the box, at mid-height.
+- SC2 and SC5 are checked on the 20 cm square in `configs/array_4mic.yaml`.
 
 This changes the proposal, which kept the geometry fixed. The report must say so.
 
@@ -108,7 +113,7 @@ A test that checks a criterion has its ID in its name, for example `test_sc3_...
 - **SC10, feedback matters.** The agent with real failure reports beats two controls on the same measure:
   - **one-shot**: the model proposes one config with no feedback;
   - **negative control**: the agent gets failure reports shuffled between scenarios.
-- **Also reported, with no pass mark:** number of microphones, 90th-percentile direction error, trend accuracy, range-class accuracy, and simulator runs used.
+- **Also reported, with no pass mark:** box size, number of microphones, 90th-percentile direction error, trend accuracy, range-class accuracy, and simulator runs used.
 
 If SC9 or SC10 fails, the report says so. That is a valid result.
 
