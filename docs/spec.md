@@ -60,7 +60,7 @@ All microphones sit in one cube, the box, centred 1.5 m above the ground surface
 
 - **Ori sets the box size, not the agent.** A larger box is expected to give better direction, so an agent free to choose would simply take the largest.
 - First, the fixed v0.1 pipeline runs the development suite on all four sizes. This needs no language model and shows what size alone gives.
-- Then Ori picks one size for the full comparison (SC9 and SC10), before any agent run. Other sizes get an agent run only if time allows.
+- The full comparison (SC9 and SC10) uses the **20 cm** box. Ori chose it on 2026-12-28 from the four-size run, before any agent run. Other sizes get an agent run only if time allows.
 - The agent may move every microphone and choose how many there are.
 - One layout serves the whole suite. It cannot change between scenarios.
 - **Every microphone must earn its place.** From the layouts tried, the final one is the smallest count whose median direction error on the development suite is within 10% of the best.
